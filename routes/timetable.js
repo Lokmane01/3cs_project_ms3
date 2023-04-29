@@ -11,9 +11,9 @@ const getAll = async()=>{
 router.get('/', async function(req, res, next) {
     res.json(await timetable.find({}).exec());
 });
-router.post('/', function(req, res, next) {
+router.post('/', async function(req, res, next) {
     
-    t1 = new timetable(req.body);
+    const t1 = new timetable(req.body);
     try{
         e = t1.validateSync();
     }catch{
@@ -23,8 +23,12 @@ router.post('/', function(req, res, next) {
         res.json(e);
         return;
     }
-    t1.save();
-    res.json(t1._id);
+    n = await t1.findSimilar();
+    if(n == 0){
+        t1.save();
+        res.json(t1._id);
+    }else
+        res.json({Dupl: true,number:n});
 });
 
 module.exports = router;
