@@ -9,7 +9,7 @@ const mongoose = require('mongoose');
 //var eurekaHelper = require('./eureka');
 
 var indexRouter = require('./routes/index');
-var timetableRouter = require('./routes/timetable');
+var timetableRouter = require('./routes/timetableRoute');
 
 var app = express();
 mongoose.connect('mongodb://127.0.0.1:27017/ms3');
