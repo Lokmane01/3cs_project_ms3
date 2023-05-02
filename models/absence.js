@@ -4,7 +4,8 @@ const { Schema } = mongoose;
 const absenceSchema = new Schema(
     {
         timetable_id: {
-            type: String, 
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'timetable',
             required: [true]
         }, 
         student_id: {
@@ -21,7 +22,24 @@ const absenceSchema = new Schema(
         }, 
     },
     {
-        versionKey:false,
+        versionKey:false, methods: {
+            async countSimilar(){
+                return await  mongoose.model('absence').count({
+                    $and:[
+                        {
+                            timetable_id:this.timetable_id
+                        },
+                        {
+                            student_id:this.student_id
+                        },
+                        {
+                            date:this.date
+                        }
+                    ]
+                });
+            }
+            
+        }
     }
 );
 const absence = mongoose.model('absence',absenceSchema);

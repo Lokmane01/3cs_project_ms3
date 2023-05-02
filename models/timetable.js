@@ -32,7 +32,7 @@ const timetableSchema = new Schema(
     {
         versionKey:false,
         methods: {
-            async findSimilar(){
+            async countSimilar(){
                 return await  mongoose.model('timetable').count({
                     $and:[
                         {

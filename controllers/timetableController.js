@@ -12,7 +12,7 @@ exports.create = async function(req, res, next) {
         res.json(e);
         return;
     }
-    n = await timetable.findSimilar();
+    n = await timetable.countSimilar();
     if(n == 0){
         timetable.save();
         res.json(timetable._id);
@@ -48,7 +48,7 @@ exports.update = async(req, res, next)=>{
                 res.json(e);
                 return;
             }
-            n = await timetable.findSimilar();
+            n = await timetable.countSimilar();
             if(n == 0){
                 timetable.save();
                 res.json(timetable._id);

@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const Absence = require('../models/absence');
+const Timetable = require('../models/timetable');
 
 exports.create = async(req, res, next)=>{
     const absence = new Absence(req.body);
@@ -11,15 +12,23 @@ exports.create = async(req, res, next)=>{
         res.json(e);
         return;
     }
-    absence.save();
-    res.json(absence._id);
+    n = await absence.countSimilar();
+    if(n == 0){
+        absence.save();
+        res.json(absence._id);
+    }else
+        res.json({Dupl: true});
 }
 exports.getAbsencesByStudent = async(req, res, next)=>{
     data = await Absence.find({'student_id':req.params.id});
     res.send(data);
 }
 exports.getAbsencesByGroup = async(req, res, next)=>{
-    res.send('To do');
+    data = await Timetable.aggregate()
+        .project({'group_id':1})
+        .match({'group_id':req.params.id})
+        .lookup({from: 'absences', localField: '_id', foreignField: 'timetable_id', as: 'absences'});
+    res.send(data);
 }
 exports.update = async(req, res, next)=>{
     if(mongoose.Types.ObjectId.isValid(req.params.id)){
@@ -30,15 +39,19 @@ exports.update = async(req, res, next)=>{
             absence.status = req.body.status;
             absence.date = req.body.date;
             try{
-                e = absence.validateSync();
+                e = await absence.validate();
             }catch{
             }
             if(e){
                 res.json(e);
                 return;
-            }
-            absence.save();
-            res.json(absence._id);
+            } 
+            n = await absence.countSimilar();
+            if(n == 0){
+                absence.save();
+                res.json(absence._id);
+            }else
+                res.json({Dupl: true});
         }else{
             res.json({"error":true});
         }
