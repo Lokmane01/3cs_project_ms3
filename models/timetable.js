@@ -3,7 +3,6 @@ const { Schema } = mongoose;
 
 const timetableSchema = new Schema(
     {
-        //_id: mongoose.ObjectId, 
         group_id: {
             type: String, 
             required: [true]

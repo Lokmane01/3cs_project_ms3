@@ -10,6 +10,7 @@ const mongoose = require('mongoose');
 
 var indexRouter = require('./routes/index');
 var timetableRouter = require('./routes/timetableRoute');
+var absenceRoute = require('./routes/absenceRoute');
 
 var app = express();
 mongoose.connect('mongodb://127.0.0.1:27017/ms3');
@@ -30,6 +31,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
 app.use('/timetable', timetableRouter);
+app.use('/absence', absenceRoute);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
