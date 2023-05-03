@@ -15,9 +15,17 @@ const timetableSchema = new Schema(
             type: String, 
             required: [true]
         },
+        name: {
+            type: String, 
+            required: [true]
+        },
+        type: {
+            type: String, 
+            required: [true]
+        },
         day: {
             type: Number, 
-            enum: [1,2,3,4,5,6,7],
+            enum: [0,1,2,3,4,5,6],
             required: [true]
         },
         start_time: {

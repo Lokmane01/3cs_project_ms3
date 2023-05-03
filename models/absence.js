@@ -22,7 +22,8 @@ const absenceSchema = new Schema(
         }, 
     },
     {
-        versionKey:false, methods: {
+        versionKey:false, 
+        methods: {
             async countSimilar(){
                 return await  mongoose.model('absence').count({
                     $and:[

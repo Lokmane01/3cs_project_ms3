@@ -1,6 +1,8 @@
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
+var cors = require('cors');
+
 //var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
@@ -13,7 +15,8 @@ var timetableRouter = require('./routes/timetableRoute');
 var absenceRoute = require('./routes/absenceRoute');
 
 var app = express();
-mongoose.connect('mongodb://127.0.0.1:27017/ms3');
+mongoose.connect('mongodb://127.0.0.1:27018/ms3');
+app.use(cors());
 //___
 //eurekaHelper.registerWithEureka("ms3", process.env.PORT);
 
