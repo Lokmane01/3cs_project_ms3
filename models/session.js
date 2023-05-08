@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const { Schema } = mongoose;
 
-const timetableSchema = new Schema(
+const sessionSchema = new Schema(
     {
         group_id: {
             type: String, 
@@ -12,10 +12,6 @@ const timetableSchema = new Schema(
             required: [true]
         },
         teacher_id: {
-            type: String, 
-            required: [true]
-        },
-        name: {
             type: String, 
             required: [true]
         },
@@ -41,7 +37,7 @@ const timetableSchema = new Schema(
         versionKey:false,
         methods: {
             async countSimilar(){
-                return await  mongoose.model('timetable').count({
+                return await  mongoose.model('session').count({
                     $and:[
                         {
                             $or:[
@@ -66,6 +62,6 @@ const timetableSchema = new Schema(
     }
 );
 
-const timetable = mongoose.model("timetable", timetableSchema);
+const session = mongoose.model("session", sessionSchema);
 
-module.exports = timetable;
+module.exports = session;

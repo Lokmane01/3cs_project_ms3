@@ -1,57 +1,57 @@
 const mongoose = require('mongoose');
-const Timetable = require('../models/timetable');
+const Session = require('../models/session');
 
 
 exports.create = async function(req, res, next) {
-    const timetable = new Timetable(req.body);
+    const session = new Session(req.body);
     try{
-        e = timetable.validateSync();
+        e = session.validateSync();
     }catch{
     }
     if(e){
         res.json(e);
         return;
     }
-    n = await timetable.countSimilar();
+    n = await session.countSimilar();
     if(n == 0){
-        timetable.save();
-        res.json(timetable._id);
+        session.save();
+        res.json(session._id);
     }else
         res.json({Dupl: true,number:n});
 }
 exports.getAll = async(req, res, next)=>{
-    data = await Timetable.find({});
+    data = await Session.find({});
     res.send(data);
 }
 exports.getTimetableByGroup = async(req, res, next)=>{
-    data = await Timetable.find({'group_id':req.params.id});
+    data = await Session.find({'group_id':req.params.id});
     res.send(data);
 }
 exports.getTimetableByTeacher = async(req, res, next)=>{
-    data = await Timetable.find({'teacher_id':req.params.id});
+    data = await Session.find({'teacher_id':req.params.id});
     res.send(data);
 }
 exports.getTimetableByCourse = async(req, res, next)=>{
-    data = await Timetable.find({'course_id':req.params.id});
+    data = await Session.find({'course_id':req.params.id});
     res.send(data);
 }
 exports.update = async(req, res, next)=>{
     if(mongoose.Types.ObjectId.isValid(req.params.id)){
-        timetable = await Timetable.findById(req.params.id);
-        if(timetable){
-            timetable = new Timetable(req.body);
+        session = await Session.findById(req.params.id);
+        if(session){
+            session = new Session(req.body);
             try{
-                e = timetable.validateSync();
+                e = session.validateSync();
             }catch{
             }
             if(e){
                 res.json(e);
                 return;
             }
-            n = await timetable.countSimilar();
+            n = await session.countSimilar();
             if(n == 0){
-                timetable.save();
-                res.json(timetable._id);
+                session.save();
+                res.json(session._id);
             }else
                 res.json({Dupl: true,number:n});
         }else{
@@ -63,10 +63,10 @@ exports.update = async(req, res, next)=>{
 }
 exports.delete = async(req, res, next)=>{
     if(mongoose.Types.ObjectId.isValid(req.params.id)){
-        timetable = await Timetable.findById(req.params.id);
-        if(timetable){
-            await timetable.deleteOne();
-            res.json({"delete":timetable._id});
+        session = await Session.findById(req.params.id);
+        if(session){
+            await session.deleteOne();
+            res.json({"delete":session._id});
         }else{
             res.json({"error":true});
         }

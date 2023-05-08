@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const Absence = require('../models/absence');
-const Timetable = require('../models/timetable');
+const Timetable = require('../models/session');
 
 exports.create = async(req, res, next)=>{
     const absence = new Absence(req.body);
