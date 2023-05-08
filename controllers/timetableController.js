@@ -39,7 +39,14 @@ exports.update = async(req, res, next)=>{
     if(mongoose.Types.ObjectId.isValid(req.params.id)){
         session = await Session.findById(req.params.id);
         if(session){
-            session = new Session(req.body);
+            session._id = req.params.id;
+            session.group_id = req.body.group_id;
+            session.course_id = req.body.course_id;
+            session.teacher_id = req.body.teacher_id;
+            session.type = req.body.type;
+            session.day = req.body.day;
+            session.start_time = req.body.start_time;
+            session.end_time = req.body.end_time;
             try{
                 e = session.validateSync();
             }catch{
@@ -48,7 +55,7 @@ exports.update = async(req, res, next)=>{
                 res.json(e);
                 return;
             }
-            n = await session.countSimilar();
+            n = await session.countSimilar(session._id);
             if(n == 0){
                 session.save();
                 res.json(session._id);

@@ -40,6 +40,9 @@ const sessionSchema = new Schema(
                 return await  mongoose.model('session').count({
                     $and:[
                         {
+                            _id:{$ne:this._id}
+                        },
+                        {
                             $or:[
                                 {group_id:this.group_id},
                                 {teacher_id:this.teacher_id}
