@@ -8,7 +8,6 @@ var logger = require('morgan');
 
 require('dotenv').config();
 const mongoose = require('mongoose');
-//var eurekaHelper = require('./eureka');
 
 var indexRouter = require('./routes/index');
 var timetableRouter = require('./routes/timetableRoute');
@@ -18,6 +17,7 @@ var app = express();
 mongoose.connect('mongodb://127.0.0.1:27018/ms3');
 app.use(cors());
 //___
+//var eurekaHelper = require('./eureka');
 //eurekaHelper.registerWithEureka("ms3", process.env.PORT);
 
 // view engine setup

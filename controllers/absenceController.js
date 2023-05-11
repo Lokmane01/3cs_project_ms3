@@ -19,22 +19,48 @@ exports.create = async(req, res, next)=>{
     }else
         res.json({Dupl: true});
 }
+exports.createMulti = async(req, res, next)=>{
+    let nb = 0;
+    for(i in req.body.absences){
+        let absence = new Absence(req.body.absences[i]);
+        try{
+            e = absence.validateSync();
+        }catch{
+        }
+        if(e){
+            continue;
+        }
+        n = await absence.countSimilar();
+        if(n == 0){
+            nb += 1;
+            await absence.save();
+        }
+    }
+    res.json({"nb":nb});
+}
 exports.getAbsencesByStudent = async(req, res, next)=>{
     data = await Absence.find({'student_id':req.params.id});
     res.send(data);
+}
+exports.getAbsencesBySession = async(req, res, next)=>{
+    if(mongoose.Types.ObjectId.isValid(req.params.id)){
+        data = await Absence.find({'session_id':req.params.id})
+        res.send(data);
+    }else
+        res.json({"e":true})
 }
 exports.getAbsencesByGroup = async(req, res, next)=>{
     data = await Timetable.aggregate()
         .project({'group_id':1})
         .match({'group_id':req.params.id})
-        .lookup({from: 'absences', localField: '_id', foreignField: 'timetable_id', as: 'absences'});
+        .lookup({from: 'absences', localField: '_id', foreignField: 'session_id', as: 'absences'});
     res.send(data);
 }
 exports.update = async(req, res, next)=>{
     if(mongoose.Types.ObjectId.isValid(req.params.id)){
         absence = await Absence.findById(req.params.id);
         if(absence){
-            absence.timetable_id = req.body.timetable_id;
+            absence.session_id = req.body.session_id;
             absence.student_id = req.body.student_id;
             absence.status = req.body.status;
             absence.date = req.body.date;

@@ -3,9 +3,9 @@ const { Schema } = mongoose;
 
 const absenceSchema = new Schema(
     {
-        timetable_id: {
+        session_id: {
             type: mongoose.Schema.Types.ObjectId,
-            ref: 'timetable',
+            ref: 'sessionSchema',
             required: [true]
         }, 
         student_id: {
@@ -28,7 +28,7 @@ const absenceSchema = new Schema(
                 return await  mongoose.model('absence').count({
                     $and:[
                         {
-                            timetable_id:this.timetable_id
+                            session_id:this.session_id
                         },
                         {
                             student_id:this.student_id

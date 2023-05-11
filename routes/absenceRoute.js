@@ -4,8 +4,10 @@ const AbsenceController = require('../controllers/absenceController');
 
 
 router.post('/', AbsenceController.create);
+router.post('/multi', AbsenceController.createMulti);
 router.get('/byStudent/:id', AbsenceController.getAbsencesByStudent);
 router.get('/bygroup/:id', AbsenceController.getAbsencesByGroup);
+router.get('/bysession/:id', AbsenceController.getAbsencesBySession);
 router.put('/:id', AbsenceController.update);
 router.delete('/:id', AbsenceController.delete);
 
