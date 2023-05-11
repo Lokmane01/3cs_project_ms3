@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
 const Classroom = require('../models/classroom');
-const classroom = require('../models/classroom');
 const { body } = require('express-validator');
 
 exports.getAll = async function(req, res, next){

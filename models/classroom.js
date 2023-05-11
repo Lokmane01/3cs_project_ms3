@@ -12,7 +12,7 @@ const classroomSchema = new Schema(
         versionKey:false, 
         methods: {
             async countSimilar(){
-                return await  mongoose.model('absence').count({
+                return await  mongoose.model('classroom').count({
                     $and:[
                         {
                             _id:{$ne:this._id}
