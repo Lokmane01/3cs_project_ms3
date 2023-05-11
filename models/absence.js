@@ -5,7 +5,7 @@ const absenceSchema = new Schema(
     {
         session_id: {
             type: mongoose.Schema.Types.ObjectId,
-            ref: 'sessionSchema',
+            ref: 'session',
             required: [true]
         }, 
         student_id: {
@@ -27,6 +27,9 @@ const absenceSchema = new Schema(
             async countSimilar(){
                 return await  mongoose.model('absence').count({
                     $and:[
+                        {
+                            _id:{$ne:this._id}
+                        },
                         {
                             session_id:this.session_id
                         },

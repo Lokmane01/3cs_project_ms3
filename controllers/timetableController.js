@@ -14,7 +14,7 @@ exports.create = async function(req, res, next) {
     }
     n = await session.countSimilar();
     if(n == 0){
-        session.save();
+        await session.save();
         res.json(session._id);
     }else
         res.json({Dupl: true,number:n});
@@ -57,7 +57,7 @@ exports.update = async(req, res, next)=>{
             }
             n = await session.countSimilar(session._id);
             if(n == 0){
-                session.save();
+                await session.save();
                 res.json(session._id);
             }else
                 res.json({Dupl: true,number:n});

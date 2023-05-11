@@ -82,7 +82,7 @@ exports.update = async(req, res, next)=>{
             } 
             n = await absence.countSimilar();
             if(n == 0){
-                absence.save();
+                await absence.save();
                 res.json(absence._id);
             }else
                 res.json({Dupl: true});

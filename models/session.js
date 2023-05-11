@@ -3,6 +3,11 @@ const { Schema } = mongoose;
 
 const sessionSchema = new Schema(
     {
+        classroom_id: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'classroom',
+            required: [true]
+        }, 
         group_id: {
             type: String, 
             required: [true]
@@ -44,6 +49,7 @@ const sessionSchema = new Schema(
                         },
                         {
                             $or:[
+                                {classroom_id:this.classroom_id},
                                 {group_id:this.group_id},
                                 {teacher_id:this.teacher_id}
                             ]
