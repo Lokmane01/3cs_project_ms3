@@ -21,8 +21,9 @@ exports.create = async(req, res, next)=>{
 }
 exports.createMulti = async(req, res, next)=>{
     let nb = 0;
-    for(i in req.body.absences){
-        let absence = new Absence(req.body.absences[i]);
+    absences = req.body
+    for(i in absences){
+        let absence = new Absence(absences[i]);
         try{
             e = absence.validateSync();
         }catch{
@@ -45,6 +46,13 @@ exports.getAbsencesByStudent = async(req, res, next)=>{
 exports.getAbsencesBySession = async(req, res, next)=>{
     if(mongoose.Types.ObjectId.isValid(req.params.id)){
         data = await Absence.find({'session_id':req.params.id})
+        res.send(data);
+    }else
+        res.json({"e":true})
+}
+exports.getAbsencesBySessionAndDate = async(req, res, next)=>{
+    if(mongoose.Types.ObjectId.isValid(req.params.id)){
+        data = await Absence.find({'session_id':req.params.id,'date':req.params.date})
         res.send(data);
     }else
         res.json({"e":true})

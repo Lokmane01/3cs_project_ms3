@@ -8,6 +8,7 @@ router.post('/multi', AbsenceController.createMulti);
 router.get('/byStudent/:id', AbsenceController.getAbsencesByStudent);
 router.get('/bygroup/:id', AbsenceController.getAbsencesByGroup);
 router.get('/bysession/:id', AbsenceController.getAbsencesBySession);
+router.get('/BySessionAndDate/:id/:date', AbsenceController.getAbsencesBySessionAndDate);
 router.put('/:id', AbsenceController.update);
 router.delete('/:id', AbsenceController.delete);
 
