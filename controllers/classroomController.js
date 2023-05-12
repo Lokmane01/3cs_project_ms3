@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
 const Classroom = require('../models/classroom');
-const classroom = require('../models/classroom');
 
 exports.getAll = async function(req, res, next){
     classrooms = await Classroom.find({});
