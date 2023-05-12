@@ -6,11 +6,11 @@ exports.create = async function(req, res, next) {
     const session = new Session(req.body);
     try{
         e = session.validateSync();
+        if(e){
+            res.json(e);
+            return;
+        }
     }catch{
-    }
-    if(e){
-        res.json(e);
-        return;
     }
     n = await session.countSimilar();
     if(n == 0){
@@ -50,11 +50,11 @@ exports.update = async(req, res, next)=>{
             session.end_time = req.body.end_time;
             try{
                 e = session.validateSync();
+                if(e){
+                    res.json(e);
+                    return;
+                }
             }catch{
-            }
-            if(e){
-                res.json(e);
-                return;
             }
             n = await session.countSimilar(session._id);
             if(n == 0){

@@ -6,11 +6,11 @@ exports.create = async(req, res, next)=>{
     const absence = new Absence(req.body);
     try{
         e = absence.validateSync();
+        if(e){
+            res.json(e);
+            return;
+        }
     }catch{
-    }
-    if(e){
-        res.json(e);
-        return;
     }
     n = await absence.countSimilar();
     if(n == 0){
@@ -26,10 +26,10 @@ exports.createMulti = async(req, res, next)=>{
         let absence = new Absence(absences[i]);
         try{
             e = absence.validateSync();
+            if(e){
+                continue;
+            }
         }catch{
-        }
-        if(e){
-            continue;
         }
         n = await absence.countSimilar();
         if(n == 0){
@@ -74,12 +74,12 @@ exports.update = async(req, res, next)=>{
             absence.date = req.body.date;
             try{
                 e = await absence.validate();
+                if(e){
+                    res.json(e);
+                    return;
+                } 
             }catch{
             }
-            if(e){
-                res.json(e);
-                return;
-            } 
             n = await absence.countSimilar();
             if(n == 0){
                 await absence.save();

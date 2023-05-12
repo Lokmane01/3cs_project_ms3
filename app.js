@@ -13,9 +13,10 @@ var indexRouter = require('./routes/index');
 var timetableRouter = require('./routes/timetableRoute');
 var absenceRoute = require('./routes/absenceRoute');
 var classroomRoute = require('./routes/classroomRoute');
+var eventRoute = require('./routes/eventRoute');
 
 var app = express();
-mongoose.connect('mongodb://127.0.0.1:27018/ms3');
+mongoose.connect('mongodb://127.0.0.1:27017/ms3');
 app.use(cors());
 //___
 //var eurekaHelper = require('./eureka');
@@ -37,6 +38,7 @@ app.use('/', indexRouter);
 app.use('/timetable', timetableRouter);
 app.use('/absence', absenceRoute);
 app.use('/classroom', classroomRoute);
+app.use('/event', eventRoute);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

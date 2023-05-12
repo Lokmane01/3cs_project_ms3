@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
 const Classroom = require('../models/classroom');
-const { body } = require('express-validator');
 
 exports.getAll = async function(req, res, next){
     classrooms = await Classroom.find({});
@@ -10,11 +9,11 @@ exports.create = async function(req, res, next){
     classroom = new Classroom(req.body);
     try{
         e = classroom.validateSync();
+        if(e){
+            res.json(e);
+            return;
+        }
     }catch{
-    }
-    if(e){
-        res.json(e);
-        return;
     }
     n = await classroom.countSimilar();
     if(n == 0){
@@ -26,14 +25,14 @@ exports.create = async function(req, res, next){
 exports.update = async function(req, res, next){
     if(mongoose.Types.ObjectId.isValid(req.params.id)){
         classroom = Classroom.findById(req.params.id);
-        classroom.name = body.name;
+        classroom.name = req.body.name;
         try{
             e = classroom.validateSync();
+            if(e){
+                res.json(e);
+                return;
+            }
         }catch{
-        }
-        if(e){
-            res.json(e);
-            return;
         }
         n = await classroom.countSimilar();
         if(n == 0){
@@ -47,17 +46,11 @@ exports.update = async function(req, res, next){
 exports.delete = async function(req, res, next){
     if(mongoose.Types.ObjectId.isValid(req.params.id)){
         classroom = Classroom.findById(req.params.id);
-        classroom.name = body.name;
-        try{
-            e = classroom.validateSync();
-        }catch{
-        }
-        if(e){
-            res.json(e);
-            return;
-        }
-        await classroom.deleteOne();
-        res.json(classroom._id);
+        if(classroom){
+            await classroom.deleteOne();
+            res.json(classroom._id);
+        }else
+            res.json({"error":true});
     }else
         res.json({"error":true,"valid_id":false});
 }
