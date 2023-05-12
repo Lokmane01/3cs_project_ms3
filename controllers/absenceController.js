@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const Absence = require('../models/absence');
 const Timetable = require('../models/session');
+const Session = require('../models/session');
 
 exports.create = async(req, res, next)=>{
     const absence = new Absence(req.body);
@@ -42,6 +43,18 @@ exports.createMulti = async(req, res, next)=>{
 exports.getAbsencesByStudent = async(req, res, next)=>{
     data = await Absence.find({'student_id':req.params.id});
     res.send(data);
+}
+exports.getAbsencesByTeacher = async(req, res, next)=>{
+    data = await Session.aggregate()
+        .match({'teacher_id':req.params.id})
+        .lookup({from:'absences',localField:'_id',foreignField:'session_id',as:'absences'})
+        .project({'_id':0,'absences':1})
+        .unwind('absences')
+        .group({'_id':null,'absences':{'$push':'$absences'}});
+    if(data[0])
+        res.send(data[0].absences);
+    else 
+        res.send([]);
 }
 exports.getAbsencesBySession = async(req, res, next)=>{
     if(mongoose.Types.ObjectId.isValid(req.params.id)){
