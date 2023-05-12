@@ -62,9 +62,8 @@ exports.update = async(req, res, next)=>{
                 res.json(session._id);
             }else
                 res.json({Dupl: true,number:n});
-        }else{
+        }else
             res.json({"error":true});
-        }
     }else{
         res.json({"error":true,"valid_id":false});
     }
