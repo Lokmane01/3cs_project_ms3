@@ -1,7 +1,6 @@
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
-const fileUpload = require('express-fileupload');
 var cors = require('cors');
 
 //var cookieParser = require('cookie-parser');
@@ -19,7 +18,6 @@ var eventRoute = require('./routes/eventRoute');
 var app = express();
 mongoose.connect('mongodb://127.0.0.1:27017/ms3');
 app.use(cors());
-app.use(fileUpload());
 //___
 //var eurekaHelper = require('./eureka');
 //eurekaHelper.registerWithEureka("ms3", process.env.PORT);

@@ -11,7 +11,8 @@ exports.getEventsByYear = async function(req, res, next){
 }
 exports.create = async function(req, res, next){
     event1 = new Event(req.body);
-    event1.image_name = 'img';
+    if(req.file)
+        event1.image_name = req.file.filename;
     //upload image
     try{
         e = event1.validateSync();
@@ -29,13 +30,14 @@ exports.create = async function(req, res, next){
         res.json({Dupl: true});
 }
 exports.update = async function(req, res, next){
+    console.log(req.file)
     if(mongoose.Types.ObjectId.isValid(req.params.id)){
         let event1 = await Event.findById(req.params.id);
         if(event1){
-            //update image
             event1.title = req.body.title;
             event1.description = req.body.description;
-            event1.image_name = 'img';
+            if(req.file)
+                event1.image_name = req.file.filename;
             event1.years = req.body.years;
             event1.date = req.body.date;
             event1.start_time = req.body.start_time;
