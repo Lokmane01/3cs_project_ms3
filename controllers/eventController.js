@@ -1,17 +1,18 @@
 const mongoose = require('mongoose');
 const Event = require('../models/event');
-const event = require('../models/event');
 
 exports.getAll = async function(req, res, next){
-    event1s = await Event.find({});
-    res.send(event1s);
+    events = await Event.find({});
+    res.send(events);
 }
 exports.getEventsByYear = async function(req, res, next){
-    event1s = await Event.find({years:req.params.id});
-    res.send(event1s);
+    events = await Event.find({years:req.params.id});
+    res.send(events);
 }
 exports.create = async function(req, res, next){
     event1 = new Event(req.body);
+    event1.image_name = 'img';
+    //upload image
     try{
         e = event1.validateSync();
         if(e){
@@ -29,12 +30,12 @@ exports.create = async function(req, res, next){
 }
 exports.update = async function(req, res, next){
     if(mongoose.Types.ObjectId.isValid(req.params.id)){
-        event1 = await Event.findById(req.params.id);
+        let event1 = await Event.findById(req.params.id);
         if(event1){
+            //update image
             event1.title = req.body.title;
             event1.description = req.body.description;
-            //to do image
-            event1.image_name = req.body.image_name;
+            event1.image_name = 'img';
             event1.years = req.body.years;
             event1.date = req.body.date;
             event1.start_time = req.body.start_time;
