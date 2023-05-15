@@ -13,7 +13,6 @@ exports.create = async function(req, res, next){
     event1 = new Event(req.body);
     if(req.file)
         event1.image_name = req.file.filename;
-    //upload image
     try{
         e = event1.validateSync();
         if(e){
@@ -30,7 +29,6 @@ exports.create = async function(req, res, next){
         res.json({Dupl: true});
 }
 exports.update = async function(req, res, next){
-    console.log(req.file)
     if(mongoose.Types.ObjectId.isValid(req.params.id)){
         let event1 = await Event.findById(req.params.id);
         if(event1){

@@ -16,10 +16,10 @@ let storage = multer.diskStorage({
   })
   const upload = multer({ storage: storage })
 
-router.post('/', EventController.create);
+router.post('/', upload.single('image'), EventController.create);
 router.get('/', EventController.getAll);
 router.get('/byYear/:id', EventController.getEventsByYear);
 router.put('/:id', upload.single('image'),EventController.update);
-router.delete('/:id', upload.single('image'), EventController.delete);
+router.delete('/:id', EventController.delete);
 
 module.exports = router;
