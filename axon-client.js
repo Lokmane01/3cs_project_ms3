@@ -10,20 +10,23 @@ const protoLoaderOptions = {
   defaults: true,
   oneofs: true
 };
-const p =  path.join(__dirname, '/proto/event.proto');
-const packageDefinition = Loader.loadSync(p, protoLoaderOptions);
-const eventBus = Grpc.loadPackageDefinition(packageDefinition).io.axoniq.axonserver.grpc.event;
-eventClient = new eventBus.EventStore('localhost:8124',Grpc.credentials.createInsecure());
 
 const meta = new Grpc.Metadata();
-openEventStream().subscribe((res)=>{
-    console.log('--------------------------------------------------------------');
-    console.log(res);
-})
+
+function start(){
+    const p =  path.join(__dirname, '/proto/event.proto');
+    const packageDefinition = Loader.loadSync(p, protoLoaderOptions);
+    const eventBus = Grpc.loadPackageDefinition(packageDefinition).io.axoniq.axonserver.grpc.event;
+    eventClient = new eventBus.EventStore('localhost:8124',Grpc.credentials.createInsecure());
+
+    openEventStream().subscribe((res)=>{
+        console.log('--------------------------------------------------------------');
+        console.log(res);
+    })
+}
 
 
 function openEventStream() {
-    console.log(eventClient);
     return new Rx.Observable( observer => {
         const call = eventClient.listEvents(meta);
         let requests_before_new_permits = 10;
