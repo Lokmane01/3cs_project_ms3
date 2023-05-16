@@ -20,8 +20,9 @@ mongoose.connect('mongodb://127.0.0.1:27017/ms3');
 app.use(cors());
 //___
 //var eurekaHelper = require('./eureka');
+var axonClient = require('./axon-client');
 //eurekaHelper.registerWithEureka("ms3", process.env.PORT);
-
+//axonClient.openEventStream();
 // view engine setup
 
 app.set('views', path.join(__dirname, 'views'));
