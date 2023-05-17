@@ -41,13 +41,24 @@ exports.createMulti = async(req, res, next)=>{
     res.json({"nb":nb});
 }
 exports.getAbsencesByStudent = async(req, res, next)=>{
-    data = await Absence.find({'student_id':req.params.id});
+    data = await Absence.aggregate()
+        .match({'student_id':req.params.id})
+        .lookup({
+            from:'sessions',
+            localField:'session_id',
+            foreignField:'_id',
+            as:'session'
+        })
+        .addFields({session:{ "$arrayElemAt": [ "$session", 0 ]}})
+        .addFields({ course_name:"$session.course_name"})
+        .project({'session':0});
     res.send(data);
 }
 exports.getAbsencesByTeacher = async(req, res, next)=>{
     data = await Session.aggregate()
         .match({'teacher_id':req.params.id})
         .lookup({from:'absences',localField:'_id',foreignField:'session_id',as:'absences'})
+        .addFields({ "absences.course_name":"$course_name"})
         .project({'_id':0,'absences':1})
         .unwind('absences')
         .group({'_id':null,'absences':{'$push':'$absences'}});

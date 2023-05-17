@@ -19,16 +19,32 @@ exports.create = async function(req, res, next) {
     }else
         res.json({Dupl: true,number:n});
 }
-exports.getAll = async(req, res, next)=>{
-    data = await Session.find({});
-    res.send(data);
-}
 exports.getTimetableByGroup = async(req, res, next)=>{
-    data = await Session.find({'group_id':req.params.id});
+    data = await Session.aggregate()
+        .match({'group_id':req.params.id})
+        .lookup({
+            from:'classrooms',
+            localField:'classroom_id',
+            foreignField:'_id',
+            as:'classroom'
+        })
+        .addFields({classroom:{ "$arrayElemAt": [ "$classroom", 0 ]}})
+        .addFields({ classroom_name:"$classroom.name"})
+        .project({'classroom':0});
     res.send(data);
 }
 exports.getTimetableByTeacher = async(req, res, next)=>{
-    data = await Session.find({'teacher_id':req.params.id});
+    data = await Session.aggregate()
+        .match({'teacher_id':req.params.id})
+        .lookup({
+            from:'classrooms',
+            localField:'classroom_id',
+            foreignField:'_id',
+            as:'classroom'
+        })
+        .addFields({classroom:{ "$arrayElemAt": [ "$classroom", 0 ]}})
+        .addFields({ classroom_name:"$classroom.name"})
+        .project({'classroom':0});
     res.send(data);
 }
 exports.getTimetableByCourse = async(req, res, next)=>{
