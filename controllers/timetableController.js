@@ -41,8 +41,11 @@ exports.update = async(req, res, next)=>{
         if(session){
             session._id = req.params.id;
             session.group_id = req.body.group_id;
+            session.group_name = req.body.group_name;
             session.course_id = req.body.course_id;
+            session.course_name = req.body.course_name;
             session.teacher_id = req.body.teacher_id;
+            session.teacher_full_name = req.body.teacher_full_name;
             session.classroom_id = req.body.classroom_id;
             session.type = req.body.type;
             session.day = req.body.day;

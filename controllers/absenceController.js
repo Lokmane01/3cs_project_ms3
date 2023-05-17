@@ -83,6 +83,7 @@ exports.update = async(req, res, next)=>{
         if(absence){
             absence.session_id = req.body.session_id;
             absence.student_id = req.body.student_id;
+            absence.student_full_name = req.body.student_full_name;
             absence.status = req.body.status;
             absence.date = req.body.date;
             try{

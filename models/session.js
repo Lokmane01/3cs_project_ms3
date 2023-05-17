@@ -11,12 +11,24 @@ const sessionSchema = new Schema(
         group_id: {
             type: String, 
             required: [true]
+        }, 
+        group_name: {
+            type: String, 
+            required: [true]
         },
         course_id: {
             type: String, 
             required: [true]
         },
+        course_name: {
+            type: String, 
+            required: [true]
+        },
         teacher_id: {
+            type: String, 
+            required: [true]
+        },
+        teacher_full_name: {
             type: String, 
             required: [true]
         },

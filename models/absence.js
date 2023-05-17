@@ -12,6 +12,10 @@ const absenceSchema = new Schema(
             type: String, 
             required: [true]
         }, 
+        student_full_name: {
+            type: String, 
+            required: [true]
+        }, 
         status: {
             type: Number, 
             required: [true]
