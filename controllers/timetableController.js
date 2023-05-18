@@ -47,6 +47,31 @@ exports.getTimetableByTeacher = async(req, res, next)=>{
         .project({'classroom':0});
     res.send(data);
 }
+
+exports.getTimetableByGroupAndTeacherAndClassroom = async(req, res, next)=>{
+    if(req.query.classroom_id && !mongoose.Types.ObjectId.isValid(req.query.classroom_id)){
+        res.json({'error':true})
+        return
+    }
+    data = await Session.aggregate()
+        .match({
+            "$and" :[
+                req.query.group_id?{'group_id':req.query.group_id}:{},
+                req.query.teacher_id?{'teacher_id':req.query.teacher_id}:{},
+                req.query.classroom_id?{'classroom_id':new mongoose.Types.ObjectId(req.query.classroom_id)}:{},
+            ]
+        })
+        .lookup({
+            from:'classrooms',
+            localField:'classroom_id',
+            foreignField:'_id',
+            as:'classroom'
+        })
+        .addFields({classroom:{ "$arrayElemAt": [ "$classroom", 0 ]}})
+        .addFields({ classroom_name:"$classroom.name"})
+        .project({'classroom':0});
+    res.send(data);
+}
 exports.getTimetableByCourse = async(req, res, next)=>{
     data = await Session.find({'course_id':req.params.id});
     res.send(data);
