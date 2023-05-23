@@ -50,4 +50,4 @@ function openEventStream() {
         call.write({"tracking_token": 0, "number_of_permits": 10});
     });
 }
-exports.openEventStream = openEventStream;
+exports.start = start;

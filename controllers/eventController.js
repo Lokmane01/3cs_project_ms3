@@ -1,16 +1,18 @@
 const mongoose = require('mongoose');
 const Event = require('../models/event');
+const fs = require('fs');
+var path = require('path');
 
 exports.getAll = async function(req, res, next){
-    events = await Event.find({});
+    let events = await Event.find({});
     res.send(events);
 }
 exports.getEventsByYear = async function(req, res, next){
-    events = await Event.find({years:req.params.id});
+    let events = await Event.find({years:req.params.id});
     res.send(events);
 }
 exports.create = async function(req, res, next){
-    event1 = new Event(req.body);
+    let event1 = new Event(req.body);
     if(req.file)
         event1.image_name = req.file.filename;
     try{
@@ -34,8 +36,12 @@ exports.update = async function(req, res, next){
         if(event1){
             event1.title = req.body.title;
             event1.description = req.body.description;
-            if(req.file)
+            if(req.file){
+                try{
+                    fs.unlinkSync(path.join(__dirname, '../public/images/')+event1.image_name);
+                }catch(e){}
                 event1.image_name = req.file.filename;
+            }
             event1.years = req.body.years;
             event1.date = req.body.date;
             event1.start_time = req.body.start_time;
@@ -61,8 +67,11 @@ exports.update = async function(req, res, next){
 }
 exports.delete = async function(req, res, next){
     if(mongoose.Types.ObjectId.isValid(req.params.id)){
-        event1 = await Event.findById(req.params.id);
+        let event1 = await Event.findById(req.params.id);
         if(event1){
+            try{
+                fs.unlinkSync(path.join(__dirname, '../public/images/')+event1.image_name);
+            }catch(e){}
             await event1.deleteOne();
             res.json(event1._id);
         }else
