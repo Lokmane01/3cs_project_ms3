@@ -21,7 +21,7 @@ app.use(cors());
 //___
 //var eurekaHelper = require('./eureka');
 var axonClient = require('./axon-client');
-//axonClient.start();
+axonClient.start();
 //eurekaHelper.registerWithEureka("ms3", process.env.PORT);
 // view engine setup
 

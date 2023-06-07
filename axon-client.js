@@ -13,6 +13,7 @@ const protoLoaderOptions = {
 
 const meta = new Grpc.Metadata();
 
+const controller = require('./controllers/Controller');
 function start(){
     const p =  path.join(__dirname, '/proto/event.proto');
     const packageDefinition = Loader.loadSync(p, protoLoaderOptions);
@@ -20,8 +21,24 @@ function start(){
     eventClient = new eventBus.EventStore('localhost:8124',Grpc.credentials.createInsecure());
 
     openEventStream().subscribe((res)=>{
-        console.log('--------------------------------------------------------------');
-        console.log(res);
+        switch(res.Type){
+            case "com.example.demo.Events.UserModifieEvent":
+                if(res.role._text=="enseignat")
+                    controller.updateTeacherFullName(res.Id,res.Nom._text+" "+res.Prenom._text);
+                else
+                    controller.updateStudentFullName(res.Id,res.Nom._text+" "+res.Prenom._text);
+                break;
+            case "com.example.demo.Events.UserSupprimeEvent":
+                if(res.role._text=="enseignat")
+                    controller.deleteSessionByTeacherId(res.Id._text);
+                else
+                    controller.deleteAbsenceByStudentId(res.Id._text);
+                break;
+            case "com.example.coreapi.events.EtudiantAddedEvent":
+                console.log('--------------------------------------------------------------');
+                console.log(res);
+                break;
+        }
     })
 }
 
@@ -32,6 +49,7 @@ function openEventStream() {
         let requests_before_new_permits = 10;
         call.on('data', d => {
             let payload = serializer.deserialize(d.event.payload);
+            payload.message_identifier = d.event.message_identifier;
             observer.next(payload);
             requests_before_new_permits--;
             if (requests_before_new_permits === 0) {
