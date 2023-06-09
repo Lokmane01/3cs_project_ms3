@@ -58,11 +58,11 @@ function openEventStream() {
             }
         });
         call.on('error', error => {
-            console.error(error);
-            observer.error(error);
+            console.error("grpc-js : No connection established");
+            //observer.error(error);
         });
         call.on('end', () => {
-            console.warn("Done");
+            console.warn("End");
             observer.complete();
         });
         call.write({"tracking_token": 0, "number_of_permits": 10});

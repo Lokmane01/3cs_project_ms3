@@ -88,6 +88,35 @@ exports.getAbsencesByGroup = async(req, res, next)=>{
         .lookup({from: 'absences', localField: '_id', foreignField: 'session_id', as: 'absences'});
     res.send(data);
 }
+exports.getAbsencesByGroupAndSessionAndDate = async(req, res, next)=>{
+    if(req.query.session_id && !mongoose.Types.ObjectId.isValid(req.query.session_id)){
+        res.json({'error':true})
+        return
+    }
+    data = await Session.aggregate()
+        .match(req.query.group_id?{'group_id':req.query.group_id}:{})
+        .lookup({from:'absences',localField:'_id',foreignField:'session_id',as:'absences'})
+        .addFields({ "absences.course_name":"$course_name"})
+        .addFields({ "absences.day":"$day"})
+        .project({'_id':0,'absences':1})
+        .unwind('absences')
+        .addFields({ "_id":"$absences._id"})
+        .addFields({ "session_id":"$absences.session_id"})
+        .addFields({ "student_id":"$absences.student_id"})
+        .addFields({ "student_full_name":"$absences.student_full_name"})
+        .addFields({ "status":"$absences.status"})
+        .addFields({ "date":"$absences.date"})
+        .addFields({ "course_name":"$absences.course_name"})
+        .addFields({ "day":"$absences.day"})
+        .project({'absences':0})
+        .match({
+            "$and" :[
+                req.query.date?{'date':new Date(req.query.date)}:{},
+                req.query.session_id?{'session_id':new mongoose.Types.ObjectId(req.query.session_id)}:{},
+            ]
+        })
+    res.send(data);
+}
 exports.update = async(req, res, next)=>{
     if(mongoose.Types.ObjectId.isValid(req.params.id)){
         absence = await Absence.findById(req.params.id);
