@@ -18,6 +18,7 @@ var eventRoute = require('./routes/eventRoute');
 var app = express();
 mongoose.connect('mongodb://127.0.0.1:27017/ms3');
 app.use(cors());
+app.disable('etag')
 //___
 //var eurekaHelper = require('./eureka');
 var axonClient = require('./axon-client');
