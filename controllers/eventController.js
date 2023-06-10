@@ -13,6 +13,7 @@ exports.getEventsByYear = async function(req, res, next){
 }
 exports.create = async function(req, res, next){
     let event1 = new Event(req.body);
+    console.log(req.body)
     if(req.file)
         event1.image_name = req.file.filename;
     try{
@@ -42,10 +43,12 @@ exports.update = async function(req, res, next){
                 }catch(e){}
                 event1.image_name = req.file.filename;
             }
+            event1.level = req.body.level;
             event1.years = req.body.years;
             event1.date = req.body.date;
             event1.start_time = req.body.start_time;
             event1.end_time = req.body.end_time;
+            console.log(req.body)
             try{
                 e = event1.validateSync();
                 if(e){

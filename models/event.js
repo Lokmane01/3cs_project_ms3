@@ -15,6 +15,10 @@ const eventSchema = new Schema(
             type: String,
             required: [true]
         }, 
+        level: {
+            type: String,
+            required: [true]
+        }, 
         years: {
             type: [String],
             required: [true]
