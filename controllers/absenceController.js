@@ -76,7 +76,7 @@ exports.getAbsencesBySession = async(req, res, next)=>{
 }
 exports.getAbsencesBySessionAndDate = async(req, res, next)=>{
     if(mongoose.Types.ObjectId.isValid(req.params.id)){
-        data = await Absence.find({'session_id':req.params.id,'date':req.params.date})
+        data = await Absence.find({'session_id':req.params.id,'date':new Date(req.params.date)})
         res.send(data);
     }else
         res.json({"e":true})
